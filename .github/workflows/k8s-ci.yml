@@ -1,0 +1,30 @@
+name: Kubernetes & Docker CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  validate-k8s-and-docker:
+    name: Validate K8s Manifests & Build Docker Images
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Kubeconform
+        uses: bmuschko/setup-kubeconform@v1.1.0
+        with:
+          kubeconform-version: "0.8.0"
+
+      - name: Validate Kubernetes Manifests (Strict Mode)
+        run: kubeconform -strict -summary k8s/backend.yaml k8s/frontend.yaml
+
+      - name: Verify Backend Docker Build
+        run: docker build -t cloudops-backend:ci ./backend
+
+      - name: Verify Frontend Docker Build
+        run: docker build -t cloudops-frontend:ci ./frontend
