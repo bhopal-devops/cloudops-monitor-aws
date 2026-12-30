@@ -18,10 +18,16 @@ spec:
     spec:
       containers:
         - name: backend-api
-          image: cloudops-backend:v1
+          image: cloudops-backend:v2
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 5000
+          env:
+            - name: POSTGRES_HOST
+              value: "postgres-db"
+          envFrom:
+            - secretRef:
+                name: postgres-secret
           resources:
             requests:
               cpu: "100m"

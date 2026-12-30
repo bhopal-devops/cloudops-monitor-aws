@@ -21,7 +21,7 @@ jobs:
           kubeconform-version: "0.8.0"
 
       - name: Validate Kubernetes Manifests (Strict Mode)
-        run: kubeconform -strict -summary k8s/backend.yaml k8s/frontend.yaml
+        run: kubeconform -strict -summary k8s/backend.yaml k8s/frontend.yaml k8s/postgres.yaml
 
       - name: Verify Backend Docker Build
         run: docker build -t cloudops-backend:ci ./backend
